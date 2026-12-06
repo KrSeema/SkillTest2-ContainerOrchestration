@@ -16,7 +16,7 @@ NGINX Ingress (bonus).
 9. [Design Decisions](#9-design-decisions)
 10. [Troubleshooting](#10-troubleshooting)
 11. [Cleanup](#11-cleanup)
-12. [Screenshot Index](#12-screenshot-index)
+12. [Screenshot Index](#12-screenshots)
 
 ---
 
@@ -70,11 +70,11 @@ submission/
 │   ├── minikube.png.png
 │   ├── pods_svc.png
 │   ├── testing_validation.png
-│   ├── logs.png
 │   ├── service_discovery_inside_the_cluster.png
-│   ├── port-forward.png
+│   ├── logs.png
 │   ├── ingress1.png
 │   ├── ingress2.png
+│   ├── port-forward.png
 │   ├── ingress-test.png
 │   └── cleanup.png
 └── README.md
@@ -362,17 +362,24 @@ minikube stop            # keep the cluster for later
 
 ![Logs and service communication](screenshots/cleanup.png)
 
-## 12. Screenshot Index
+## 12. Screenshots
 
-| File | What it shows | Section |
-|------|---------------|---------|
 | `screenshots/minikube_setup.png`
+
 | `screenshots/pods_svc.png`
+
 | `screenshots/testing_validation.png`
+
+| `screenshots/service_discovery_inside_the_cluster.png`
+
 | `screenshots/logs.png`
+
 | `screenshots/ingress1.png`
+
 | `screenshots/ingress2.png`
+
+| `port-forward.png`
+
 | `screenshots/ingress-test.png`
-| `screenshots/ingress-test.png`
-| `service_discovery_inside_the_cluster.png`
+
 | `screenshots/cleanup.png`
