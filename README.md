@@ -101,6 +101,10 @@ kubectl get nodes
 Expected: the node `minikube` reaches `Ready`. Right after start it can be `NotReady` for 30-90 seconds while
 the network plugin (CNI) starts; watch with `kubectl get nodes -w`.
 
+![Running pods and services](screenshots/minikube_setup.png)
+
+**Screenshot: `screenshots/minikube_setup.png`** shows the output of `minikube start`.
+
 > **Note:** this Minikube uses the **containerd** runtime. Because of that, images are built with
 > `minikube image build` (next section) instead of pointing the host Docker at Minikube with
 > `docker-env`, which is experimental on containerd.
@@ -140,9 +144,9 @@ kubectl get pods,svc
 Expected result: 7 pods in `1/1 Running` (user 2, product 2, gateway 2, order 1) and four `ClusterIP`
 services exposing ports 3000, 3001, 3002 and 3003.
 
-📸 **Screenshot: `screenshots/pods.png`** shows the output of `kubectl get pods,svc`.
+📸 **Screenshot: `screenshots/pods_svc.png`** shows the output of `kubectl get pods,svc`.
 
-![Running pods and services](screenshots/pods.png)
+![Running pods and services](screenshots/pods_svc.png)
 
 ### What each Deployment contains
 
@@ -201,7 +205,7 @@ response proves inter-service communication. If a backend were unreachable the g
 
 📸 **Screenshot: `screenshots/service-test.png`** shows the port-forward and the `curl` results above.
 
-![Port-forward test results](screenshots/service-test.png)
+![Port-forward test results](screenshots/testing_validation.png)
 
 Individual services can be tested the same way, for example:
 ```bash
@@ -225,6 +229,8 @@ exit
 ```
 The last command goes client -> gateway -> user-service, confirming discovery by service name.
 
+![Logs and service communication](screenshots/service_discovery_inside_the_cluster.png)
+
 ### 7.3 Logs
 
 ```bash
@@ -240,7 +246,7 @@ each other.
 
 ![Logs and service communication](screenshots/logs.png)
 
-## 8. Bonus: Ingress Configuration
+## 8. Ingress Configuration
 
 ### 8.1 Enable the controller and apply the rules
 
@@ -251,6 +257,10 @@ kubectl get pods -n ingress-nginx        # wait for ingress-nginx-controller to 
 kubectl apply -f ingress/
 kubectl get ingress
 ```
+
+![Logs and service communication](screenshots/ingress1.png)
+
+![Logs and service communication](screenshots/ingress2.png)
 
 ### 8.2 Routing rules
 
@@ -276,6 +286,9 @@ Terminal 1:
 ```bash
 kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80
 ```
+
+![Logs and service communication](screenshots/port-forward.png)
+
 Terminal 2:
 ```bash
 curl -H "Host: microservices.local" http://localhost:8080/api/users
