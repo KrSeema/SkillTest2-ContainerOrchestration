@@ -67,10 +67,15 @@ submission/
 │   ├── order-service/
 │   └── gateway-service/
 ├── screenshots/
-│   ├── pods.png
+│   ├── minikube.png.png
+│   ├── pods_svc.png
+│   ├── testing_validation.png
 │   ├── logs.png
-│   ├── service-test.png
-│   └── ingress-test.png            # bonus
+│   ├── service_discovery_inside_the_cluster.png
+│   ├── port-forward.png
+│   ├── ingress1.png
+│   ├── ingress2.png
+│   ├── ingress-test.png
 │   └── cleanup.png
 └── README.md
 ```
