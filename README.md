@@ -12,7 +12,7 @@ NGINX Ingress (bonus).
 5. [Build the Container Images](#5-build-the-container-images)
 6. [Deploy to Kubernetes](#6-deploy-to-kubernetes)
 7. [Testing and Validation](#7-testing-and-validation)
-8. [Bonus: Ingress Configuration](#8-bonus-ingress-configuration)
+8. [Ingress Configuration](#8-ingress-configuration)
 9. [Design Decisions](#9-design-decisions)
 10. [Troubleshooting](#10-troubleshooting)
 11. [Cleanup](#11-cleanup)
@@ -70,7 +70,8 @@ submission/
 │   ├── pods.png
 │   ├── logs.png
 │   ├── service-test.png
-│   └── ingress-test.png             # bonus
+│   └── ingress-test.png            # bonus
+│   └── cleanup.png
 └── README.md
 ```
 
@@ -354,11 +355,19 @@ minikube stop            # keep the cluster for later
 # minikube delete        # remove the cluster completely
 ```
 
+![Logs and service communication](screenshots/cleanup.png)
+
 ## 12. Screenshot Index
 
 | File | What it shows | Section |
 |------|---------------|---------|
-| `screenshots/pods.png` | `kubectl get pods,svc`: all pods `1/1 Running`, four ClusterIP services | 6 |
-| `screenshots/logs.png` | In-cluster `curl` by service name plus `kubectl logs` for gateway and user service | 7.2 / 7.3 |
-| `screenshots/service-test.png` | `kubectl port-forward` to the gateway with `curl` results for health, users, products and orders | 7.1 |
-| `screenshots/ingress-test.png` | Ingress routing tests for `/api/users`, `/api/products`, `/api/orders` and `/health` (bonus) | 8.3 |
+| `screenshots/minikube_setup.png`
+| `screenshots/pods_svc.png`
+| `screenshots/testing_validation.png`
+| `screenshots/logs.png`
+| `screenshots/ingress1.png`
+| `screenshots/ingress2.png`
+| `screenshots/ingress-test.png`
+| `screenshots/ingress-test.png`
+| `service_discovery_inside_the_cluster.png`
+| `screenshots/cleanup.png`
