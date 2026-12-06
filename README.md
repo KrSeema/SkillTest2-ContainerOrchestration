@@ -362,6 +362,7 @@ minikube stop            # keep the cluster for later
 
 ![Logs and service communication](screenshots/cleanup.png)
 
+
 ## 12. Screenshots
 
 | `screenshots/minikube_setup.png`
